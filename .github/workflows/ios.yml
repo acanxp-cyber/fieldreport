@@ -47,7 +47,10 @@ jobs:
 
       - name: Install Capacitor
         working-directory: ios-shell
-        run: npm install --no-audit --no-fund
+        run: |
+          npm install --no-audit --no-fund
+          npm install --no-audit --no-fund --save @capacitor/camera@^7 @capacitor/share@^7 @capacitor/keyboard@^7
+          node -e "const p=require('./package.json');console.log('plugins:',Object.keys(p.dependencies).join(', '))"
 
       - name: Add iOS platform and sync
         working-directory: ios-shell
@@ -92,6 +95,7 @@ jobs:
           P="ios-shell/ios/App/App/Info.plist"
           /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'FieldReport uses the camera to attach before, during and after photos to a job report.'" "$P" || true
           /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string 'FieldReport attaches photos you pick to the job report you are writing.'" "$P" || true
+          /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryAddUsageDescription string 'FieldReport saves the photos you take into your job reports.'" "$P" || true
           /usr/libexec/PlistBuddy -c "Add :NSLocationWhenInUseUsageDescription string 'FieldReport stamps the job site address on photos you take.'" "$P" || true
           /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$P" || true
           /usr/libexec/PlistBuddy -c "Print" "$P"
