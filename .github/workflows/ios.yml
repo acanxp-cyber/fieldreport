@@ -68,7 +68,7 @@ jobs:
             end
           end
           RUBY
-          pod install --repo-update=false
+          pod install
           echo "--- tail of Podfile ---"
           tail -15 Podfile
 
