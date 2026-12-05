@@ -199,6 +199,9 @@ jobs:
         working-directory: ios-shell/ios/App
         run: |
           set -e
+          echo "=== signing diagnostics ==="
+          grep -n "CODE_SIGN_STYLE\|ProvisioningStyle\|PROVISIONING_PROFILE_SPECIFIER\|DEVELOPMENT_TEAM" App.xcodeproj/project.pbxproj || true
+          echo "=== end diagnostics ==="
           xcodebuild \
             -workspace App.xcworkspace \
             -scheme App \
