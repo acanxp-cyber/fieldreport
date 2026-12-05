@@ -2394,42 +2394,167 @@
   }
 
   /* ---------- 12. SIGNATURE ---------- */
-  var padState = { hasInk:false };
+  /* 全部笔迹都以「画布设备像素」为准：每一点现量 rect 再换算，
+     所以滚动、键盘顶起、旋转、字号变化都不会让笔迹跑偏；
+     笔迹按点集重绘 + 二次曲线平滑，不再是一帧一帧的折线。 */
+  var padState = { hasInk:false, clear:null, redraw:null };
+
   function setupPad(cv, job){
     var ctx = cv.getContext("2d");
-    var ratio = window.devicePixelRatio || 1;
-    var rect = cv.getBoundingClientRect();
-    cv.width = rect.width * ratio;
-    cv.height = rect.height * ratio;
-    ctx.scale(ratio, ratio);
-    ctx.lineWidth = 2.2;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#111";
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    var strokes = [];          // 已完成的笔画（设备像素点集）
+    var cur = null;            // 正在画的笔画
+    var baseImg = null;        // 已保存的签名位图
+    var downDev = null;        // 落笔点（设备像素）
+    var downClient = null;     // 落笔点（屏幕坐标），用于位移锚定
+
+    function measure(){
+      var r = cv.getBoundingClientRect();
+      var w = Math.max(1, Math.round(r.width * dpr));
+      var h = Math.max(1, Math.round(r.height * dpr));
+      if(cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; }
+      return r;
+    }
+    function styleCtx(){
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.lineWidth = Math.max(1.6, 2.2 * dpr);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#111";
+      ctx.fillStyle = ctx.strokeStyle;
+    }
+    function drawStroke(pts){
+      if(!pts || !pts.length) return;
+      ctx.beginPath();
+      if(pts.length === 1){
+        ctx.arc(pts[0].x, pts[0].y, Math.max(0.8, ctx.lineWidth / 2), 0, Math.PI * 2);
+        ctx.fill();
+        return;
+      }
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for(var i = 1; i < pts.length - 1; i++){
+        var mx = (pts[i].x + pts[i + 1].x) / 2;
+        var my = (pts[i].y + pts[i + 1].y) / 2;
+        ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+      }
+      var last = pts[pts.length - 1];
+      ctx.lineTo(last.x, last.y);
+      ctx.stroke();
+    }
+    function redraw(){
+      measure();
+      styleCtx();
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      if(baseImg) ctx.drawImage(baseImg, 0, 0, cv.width, cv.height);
+      for(var i = 0; i < strokes.length; i++) drawStroke(strokes[i]);
+      if(cur) drawStroke(cur);
+    }
+    function toDev(cx, cy){
+      var r = cv.getBoundingClientRect();
+      var sx = cv.width / (r.width || 1), sy = cv.height / (r.height || 1);
+      var x = (cx - r.left) * sx, y = (cy - r.top) * sy;
+      var vv = window.visualViewport;
+      if(vv && (Math.abs(vv.offsetLeft) > 0.5 || Math.abs(vv.offsetTop) > 0.5)){
+        var inside = x >= -2 && x <= cv.width + 2 && y >= -2 && y <= cv.height + 2;
+        if(!inside){
+          var ax = (cx + vv.offsetLeft - r.left) * sx;
+          var ay = (cy + vv.offsetTop - r.top) * sy;
+          if(ax >= -2 && ax <= cv.width + 2 && ay >= -2 && ay <= cv.height + 2){ x = ax; y = ay; }
+        }
+      }
+      return { x:x, y:y };
+    }
+    /* 相对落笔点的位移锚定：即使中途视口被键盘推了一下，
+       后续点仍跟着手指走，不会整条线平移 */
+    function pointFrom(cx, cy){
+      var r = cv.getBoundingClientRect();
+      var sx = cv.width / (r.width || 1), sy = cv.height / (r.height || 1);
+      var p = toDev(cx, cy);
+      if(downDev && downClient){
+        var px = downDev.x + (cx - downClient.x) * sx;
+        var py = downDev.y + (cy - downClient.y) * sy;
+        if(Math.hypot(px - p.x, py - p.y) > 6 && px >= -2 && px <= cv.width + 2 && py >= -2 && py <= cv.height + 2) return { x:px, y:py };
+      }
+      return p;
+    }
+
+    function begin(cx, cy){
+      measure();
+      styleCtx();
+      downClient = { x:cx, y:cy };
+      downDev = toDev(cx, cy);
+      cur = [{ x:downDev.x, y:downDev.y }];
+      padState.hasInk = true;
+      redraw();
+    }
+    function extend(cx, cy){
+      if(!cur) return;
+      cur.push(pointFrom(cx, cy));
+      redraw();
+    }
+    function end(){
+      if(cur && cur.length) strokes.push(cur);
+      cur = null; downDev = null; downClient = null;
+      redraw();
+    }
 
     padState.hasInk = !!job.signature;
     if(job.signature){
       var img = new Image();
-      img.onload = function(){ ctx.drawImage(img, 0, 0, rect.width, rect.height); };
+      img.onload = function(){ baseImg = img; redraw(); };
       img.src = job.signature;
     }
 
-    var drawing = false;
-    function pos(e){
-      var r = cv.getBoundingClientRect();
-      var pt = e.touches ? e.touches[0] : e;
-      return { x: pt.clientX - r.left, y: pt.clientY - r.top };
+    var usePointer = !!window.PointerEvent;
+    if(usePointer){
+      cv.addEventListener("pointerdown", function(e){
+        if(e.pointerType === "mouse" && e.button !== 0) return;
+        e.preventDefault(); blurActive();
+        try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+        begin(e.clientX, e.clientY);
+      });
+      cv.addEventListener("pointermove", function(e){
+        if(!cur) return;
+        e.preventDefault();
+        var evs = (e.getCoalescedEvents && e.getCoalescedEvents()) || [];
+        if(evs.length){
+          for(var i = 0; i < evs.length; i++) extend(evs[i].clientX, evs[i].clientY);
+        } else {
+          extend(e.clientX, e.clientY);
+        }
+      });
+      cv.addEventListener("pointerup", function(e){ e.preventDefault(); end(); });
+      cv.addEventListener("pointercancel", function(){ end(); });
+      cv.addEventListener("pointerleave", function(e){ if(cur && e.buttons === 0) end(); });
+    } else {
+      cv.addEventListener("touchstart", function(e){ e.preventDefault(); blurActive(); var t = e.touches[0]; begin(t.clientX, t.clientY); }, { passive:false });
+      cv.addEventListener("touchmove", function(e){
+        if(!cur) return; e.preventDefault();
+        for(var i = 0; i < e.touches.length; i++) extend(e.touches[i].clientX, e.touches[i].clientY);
+      }, { passive:false });
+      cv.addEventListener("touchend", function(e){ e.preventDefault(); end(); }, { passive:false });
+      cv.addEventListener("touchcancel", function(){ end(); });
+      cv.addEventListener("mousedown", function(e){ e.preventDefault(); begin(e.clientX, e.clientY); });
+      cv.addEventListener("mousemove", function(e){ if(!cur) return; e.preventDefault(); extend(e.clientX, e.clientY); });
+      window.addEventListener("mouseup", function(){ if(cur) end(); });
     }
-    cv.addEventListener("mousedown", function(e){ e.preventDefault(); drawing = true; padState.hasInk = true; var p = pos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); });
-    cv.addEventListener("mousemove", function(e){ if(!drawing) return; e.preventDefault(); var p = pos(e); ctx.lineTo(p.x,p.y); ctx.stroke(); });
-    window.addEventListener("mouseup", function(){ drawing = false; });
-    cv.addEventListener("touchstart", function(e){ e.preventDefault(); drawing = true; padState.hasInk = true; var p = pos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); }, {passive:false});
-    cv.addEventListener("touchmove", function(e){ if(!drawing) return; e.preventDefault(); var p = pos(e); ctx.lineTo(p.x,p.y); ctx.stroke(); }, {passive:false});
-    cv.addEventListener("touchend", function(){ drawing = false; });
+
+    padState.redraw = redraw;
+    padState.clear = function(){
+      strokes = []; cur = null; baseImg = null; downDev = null; downClient = null;
+      padState.hasInk = false;
+      redraw();
+    };
+    window.addEventListener("resize", function(){ redraw(); });
+    window.addEventListener("orientationchange", function(){ setTimeout(redraw, 250); });
+
+    measure(); styleCtx();
   }
   function clearPad(cv){
+    if(padState.clear){ padState.clear(); return; }
     var ctx = cv.getContext("2d");
-    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
     padState.hasInk = false;
   }
 
