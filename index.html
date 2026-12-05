@@ -260,9 +260,32 @@
   .hrow+.hrow::before{content:"";position:absolute;left:56px;right:0;top:0;height:.5px;background:var(--sep)}
   .screen[dir="rtl"] .hrow+.hrow::before{left:0;right:56px}
   .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,#0A84FF,#5AC8FA);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+
+  /* ---- native app shell: no demo phone frame, no fake status bar ---- */
+  html.native,html.native body{background:var(--grouped);padding:0;margin:0;display:block;min-height:100dvh;height:100dvh;overflow:hidden}
+  html.native .stage{display:block;gap:0}
+  html.native .side{display:none}
+  html.native .phone{width:100vw;height:100dvh;border:0;border-radius:0;box-shadow:none;background:var(--grouped);overflow:hidden}
+  html.native .island{display:none}
+  html.native .statusbar{display:none}
+  html.native .screen{position:fixed;inset:0;border-radius:0}
+  html.native .navbar{padding-top:calc(env(safe-area-inset-top, 0px) + 8px)}
+  html.native .tabbar{height:calc(60px + env(safe-area-inset-bottom, 0px));padding-bottom:calc(env(safe-area-inset-bottom, 0px) + 4px)}
+  html.native .content{padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
+  html.native .toast{bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
 </style>
 </head>
 <body>
+<script>
+(function(){
+  try{
+    var cap = window.Capacitor;
+    var isNative = (cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform())
+      || /^(capacitor|ionic):/.test(location.protocol);
+    if (isNative) document.documentElement.classList.add('native');
+  }catch(e){}
+})();
+</script>
 <div class="stage">
   <div class="side">
     <h1>FieldReport · Prototype</h1>
