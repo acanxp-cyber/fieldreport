@@ -1,0 +1,168 @@
+name: iOS build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "ios-shell/**"
+      - ".github/workflows/ios.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build FieldReport for iOS
+    runs-on: macos-15
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Prepare web assets
+        run: |
+          mkdir -p ios-shell/www
+          cp index.html ios-shell/www/index.html
+          ls -la ios-shell/www
+
+      - name: Install Capacitor
+        working-directory: ios-shell
+        run: npm install --no-audit --no-fund
+
+      - name: Add iOS platform and sync
+        working-directory: ios-shell
+        run: |
+          npx cap add ios
+          npx cap sync ios
+
+      - name: Install app icon (single 1024 size)
+        run: |
+          set -e
+          ICON_DIR="ios-shell/ios/App/App/Assets.xcassets/AppIcon.appiconset"
+          cp AppIcon-1024.png "$ICON_DIR/AppIcon-1024.png"
+          cat > "$ICON_DIR/Contents.json" <<'JSON'
+          {
+            "images": [
+              {
+                "filename": "AppIcon-1024.png",
+                "idiom": "universal",
+                "platform": "ios",
+                "size": "1024x1024"
+              }
+            ],
+            "info": { "author": "xcode", "version": 1 }
+          }
+          JSON
+
+      - name: Add usage descriptions
+        run: |
+          P="ios-shell/ios/App/App/Info.plist"
+          /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'FieldReport uses the camera to attach before, during and after photos to a job report.'" "$P" || true
+          /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string 'FieldReport attaches photos you pick to the job report you are writing.'" "$P" || true
+          /usr/libexec/PlistBuddy -c "Add :NSLocationWhenInUseUsageDescription string 'FieldReport stamps the job site address on photos you take.'" "$P" || true
+          /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$P" || true
+          /usr/libexec/PlistBuddy -c "Print" "$P" | head -40
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i iphoneos || true
+
+      - name: Archive (unsigned)
+        working-directory: ios-shell/ios/App
+        run: |
+          xcodebuild \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/FieldReport.xcarchive" \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            archive
+
+      - name: Zip unsigned archive
+        run: |
+          cd "$RUNNER_TEMP"
+          zip -q -r FieldReport-xcarchive.zip FieldReport.xcarchive
+          du -h FieldReport-xcarchive.zip
+
+      - name: Upload unsigned archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: FieldReport-xcarchive-unsigned
+          path: ${{ runner.temp }}/FieldReport-xcarchive.zip
+          retention-days: 14
+
+      # ------------------------------------------------------------------
+      # 以下步骤只有在仓库 Secrets 里配好 Apple 证书后才会执行。
+      # 需要的 Secrets：
+      #   APPLE_CERT_P12_BASE64        发布证书 .p12 的 base64
+      #   APPLE_CERT_PASSWORD          .p12 的密码
+      #   APPLE_PROVISION_BASE64       .mobileprovision 的 base64
+      #   APPLE_TEAM_ID                10 位 Team ID
+      #   APPLE_ID                     Apple ID 邮箱
+      #   APPLE_APP_PASSWORD           App 专用密码
+      # ------------------------------------------------------------------
+      - name: Import signing certificate
+        id: signing
+        env:
+          CERT: ${{ secrets.APPLE_CERT_P12_BASE64 }}
+        if: env.CERT != ''
+        run: |
+          set -e
+          echo "$CERT" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p actions build.keychain
+          security default-keychain -s build.keychain
+          security unlock-keychain -p actions build.keychain
+          security import "$RUNNER_TEMP/cert.p12" -k build.keychain \
+            -P "${{ secrets.APPLE_CERT_PASSWORD }}" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k actions build.keychain
+          echo "${{ secrets.APPLE_PROVISION_BASE64 }}" | base64 --decode > "$RUNNER_TEMP/profile.mobileprovision"
+          mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
+          cp "$RUNNER_TEMP/profile.mobileprovision" ~/Library/MobileDevice/Provisioning\ Profiles/
+
+      - name: Export signed ipa
+        env:
+          CERT: ${{ secrets.APPLE_CERT_P12_BASE64 }}
+        if: env.CERT != ''
+        working-directory: ios-shell/ios/App
+        run: |
+          set -e
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>teamID</key><string>${{ secrets.APPLE_TEAM_ID }}</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>uploadSymbols</key><true/>
+            <key>stripSwiftSymbols</key><true/>
+          </dict>
+          </plist>
+          PLIST
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/FieldReport.xcarchive" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist"
+          ls -la "$RUNNER_TEMP/export"
+
+      - name: Upload to App Store Connect
+        env:
+          CERT: ${{ secrets.APPLE_CERT_P12_BASE64 }}
+        if: env.CERT != ''
+        run: |
+          set -e
+          IPA=$(find "$RUNNER_TEMP/export" -name "*.ipa" | head -1)
+          xcrun altool --upload-app --type ios --file "$IPA" \
+            --username "${{ secrets.APPLE_ID }}" \
+            --password "${{ secrets.APPLE_APP_PASSWORD }}"
