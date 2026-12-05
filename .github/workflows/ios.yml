@@ -185,11 +185,14 @@ jobs:
               out.append(s[pos:line_end]); out.append(inject)
               pos = line_end; n += 1
           out.append(s[pos:])
-          open(p, "w", encoding="utf-8").write("".join(out))
-          print("patched %d build configurations" % n)
+          s2 = "".join(out)
+          s2, cnt = re.subn(r"ProvisioningStyle = Automatic;", "ProvisioningStyle = Manual;", s2)
+          open(p, "w", encoding="utf-8").write(s2)
+          print("patched %d build configurations, %d provisioning styles" % (n, cnt))
           assert n >= 2, "App build configurations not found"
           PY
-          grep -n -A4 "PROVISIONING_PROFILE_SPECIFIER" App.xcodeproj/project.pbxproj | head -20
+          grep -n -A4 "PROVISIONING_PROFILE_SPECIFIER" App.xcodeproj/project.pbxproj | head -12
+          grep -n "ProvisioningStyle" App.xcodeproj/project.pbxproj
 
       - name: Archive (signed)
         if: env.APPLE_KEY_PEM_B64 != ''
