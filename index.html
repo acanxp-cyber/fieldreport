@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>FieldReport — Job Report Prototype</title>
+<title>FieldReport</title>
 <style>
   :root{
     --fs:1;
@@ -414,7 +414,7 @@
             <div class="left"><div class="t" data-i18n="feedback">Send feedback</div><div class="s" data-i18n="feedbackSub">Bug, idea, or anything confusing</div></div>
             <div class="v" style="color:var(--label3)">›</div>
           </div>
-          <div class="row"><div class="left"><div class="t" data-i18n="version">Version</div><div class="s">0.4.0 · prototype</div></div><div class="v" id="fbCount" style="color:var(--label3)"></div></div>
+          <div class="row"><div class="left"><div class="t" data-i18n="version">Version</div><div class="s">1.0.0</div></div><div class="v" id="fbCount" style="color:var(--label3)"></div></div>
         </div>
         <div style="height:20px"></div>
       </div>
@@ -504,7 +504,7 @@
             <div class="field"><label data-i18n="fbEmail">Email (optional)</label><input id="fbMail" type="email" placeholder="you@example.com" /></div>
           </div>
           <div class="card" style="margin-top:10px">
-            <div class="row"><div class="left"><div class="t" data-i18n="fbDiag">Include app info</div><div class="s" id="fbDiagText">v0.4.0 · en · light</div></div><div class="v" id="fbDiagToggle" style="cursor:pointer"><span style="color:var(--blue);font-weight:700">✓</span></div></div>
+            <div class="row"><div class="left"><div class="t" data-i18n="fbDiag">Include app info</div><div class="s" id="fbDiagText">v1.0.0 · en · light</div></div><div class="v" id="fbDiagToggle" style="cursor:pointer"><span style="color:var(--blue);font-weight:700">✓</span></div></div>
           </div>
           <div class="card" style="margin-top:10px">
             <div class="row" id="fbMailRow" style="cursor:pointer"><div class="left"><div class="t" data-i18n="fbMail">Send by email instead</div><div class="s">support@fieldreport.app</div></div><div class="v" style="color:var(--label3)">›</div></div>
@@ -2507,7 +2507,7 @@
         '<div class="badge-note">' + esc(t("qrDemo")) + "</div>" +
         '<div class="hr"></div>' +
         '<div style="font-size:calc(9.5px * var(--fs,1));line-height:1.55;color:#8e8e93;text-align:justify">' + esc(t("disclaimer")) + "</div>" +
-        '<div class="badge-note">' + esc(t("protoNote")) + "</div>" +
+        '<div style="font-size:calc(9.5px * var(--fs,1));line-height:1.5;color:#9a9a9e;margin-top:6px">' + esc(t("generatedAt")) + " " + esc(fmtDT(Date.now())) + "</div>" +
       "</div><div style='height:24px'></div>";
 
     openSheet(reportSheet);
@@ -2532,7 +2532,7 @@
   function fbDiag(){
     var ua = navigator.userAgent || "";
     var br = ua.indexOf("Edg") >= 0 ? "Edge" : (ua.indexOf("Chrome") >= 0 ? "Chrome" : (ua.indexOf("Safari") >= 0 ? "Safari" : "Browser"));
-    return "v0.4.0 · " + (state.lang || "en") + " · " + (state.theme || "light") + " · " +
+    return "v1.0.0 · " + (state.lang || "en") + " · " + (state.theme || "light") + " · " +
            ((state.jobs || []).length) + " jobs · " + br;
   }
   function renderFbSeg(){
