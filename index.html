@@ -274,8 +274,11 @@
   html.native .tabbar{height:calc(56px + env(safe-area-inset-bottom, 0px));padding-bottom:calc(env(safe-area-inset-bottom, 0px) + 4px)}
   html.native .content{padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
   html.native .toast{bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
-  html.native #reportSheet .head{padding-top:calc(env(safe-area-inset-top, 0px) + 12px)}
+  html.native #reportSheet .head{padding-top:12px}
   html.native .sheet .body{padding-bottom:calc(24px + env(safe-area-inset-bottom, 0px))}
+  html.native .sheet .head button{min-height:44px;min-width:44px;display:flex;align-items:center;justify-content:center}
+  html.native .sheet .head .cancel{justify-content:flex-start}
+  html.native .sheet .head .save{justify-content:flex-end}
 
   /* ---- native behaviour: no page zoom, no rubber-band, keyboard aware ---- */
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
@@ -283,9 +286,13 @@
   input,textarea,select,button,.tab,.row,.jobcard,.seg button{touch-action:manipulation}
   html.native,html.native body{overscroll-behavior:none}
   html.native .sheet.show{max-height:100%}
-  html.native .sheet{position:fixed;z-index:61}
-  html.kb-open .sheet.show .body{padding-bottom:calc(120px + env(safe-area-inset-bottom, 0px))}
-  html.kb-open #detailContent{padding-bottom:calc(160px + env(safe-area-inset-bottom, 0px))}
+  html.native .sheet{position:fixed;z-index:61;padding-top:env(safe-area-inset-top, 0px);border-radius:0}
+  /* 键盘顶起：--kb 由 visualViewport 实时算出，面板整体抬到键盘上方，
+     头部（取消/保存）永远留在安全区内，可点 */
+  html.kb-open .sheet.show{ bottom:var(--kb, 0px); max-height:calc(100dvh - var(--kb, 0px)) }
+  html.kb-open .sheet.show .body{padding-bottom:16px}
+  html.kb-open #detailContent{padding-bottom:calc(var(--kb, 0px) + 140px)}
+  html.kb-open .toast{bottom:calc(var(--kb, 0px) + 20px)}
   #fsSeg button{font-weight:700;line-height:1}
 </style>
 </head>
@@ -2792,35 +2799,74 @@ function demoChecks(trade, doneCount){
   });
   document.addEventListener("dblclick", function(e){ e.preventDefault(); }, { passive:false });
 
-  /* keyboard: shrink webview, add Done bar, dismiss when tapping outside */
+  /* keyboard: 用 visualViewport 实测键盘占了多高，再决定要不要抬起面板 */
   (function(){
+    var root = document.documentElement;
+    var vv = window.visualViewport;
+    var nativeKb = 0;      // Capacitor 报的键盘高度（visualViewport 万一没反应时的兜底）
+
+    function kbHeight(){
+      var h = 0;
+      if(vv) h = Math.round(window.innerHeight - vv.height - (vv.offsetTop || 0));
+      if(nativeKb > h) h = nativeKb;
+      return h > 80 ? h : 0;
+    }
+    function sync(){
+      var h = kbHeight();
+      root.style.setProperty("--kb", h + "px");
+      root.classList.toggle("kb-open", h > 0);
+    }
+    function ensureVisible(){
+      var a = document.activeElement;
+      if(!a || !/^(INPUT|TEXTAREA)$/.test(a.tagName)) return;
+      if(a.closest(".sheet")){
+        var body = a.closest(".sheet").querySelector(".body");
+        if(body){
+          var r = a.getBoundingClientRect(), br = body.getBoundingClientRect();
+          if(r.bottom > br.bottom - 8 || r.top < br.top + 8){
+            try{ a.scrollIntoView({ block:"center", behavior:"smooth" }); }catch(e){}
+          }
+        }
+      }
+    }
+
+    if(vv){
+      vv.addEventListener("resize", function(){ sync(); setTimeout(ensureVisible, 60); });
+      vv.addEventListener("scroll", sync);
+    }
+    window.addEventListener("orientationchange", function(){ setTimeout(sync, 300); });
+
     var K = capPlugin("Keyboard");
     if(K){
-      try{ if(K.setResizeMode) K.setResizeMode({ mode:"body" }); }catch(e){}
-      try{ if(K.setScrollAssist) K.setScrollAssist({ enabled:true }); }catch(e){}
+      try{ if(K.setResizeMode) K.setResizeMode({ mode:"none" }); }catch(e){}
+      try{ if(K.setScrollAssist) K.setScrollAssist({ enabled:false }); }catch(e){}
       try{ if(K.setAccessoryBarVisible) K.setAccessoryBarVisible({ isVisible:true }); }catch(e){}
       try{
         K.addListener("keyboardWillShow", function(info){
-          document.documentElement.classList.add("kb-open");
-          if(info && info.keyboardHeight){
-            document.documentElement.style.setProperty("--kb", info.keyboardHeight + "px");
-          }
-          var a = document.activeElement;
-          if(a && /^(INPUT|TEXTAREA)$/.test(a.tagName)){
-            setTimeout(function(){
-              try{ a.scrollIntoView({ block:"center", behavior:"smooth" }); }catch(e){ a.scrollIntoView(); }
-            }, 80);
-          }
+          nativeKb = (info && info.keyboardHeight) || nativeKb || 0;
+          /* 等 iOS 把键盘尺寸报上来（visualViewport 有时晚一帧） */
+          sync();
+          setTimeout(sync, 120); setTimeout(sync, 320);
+          setTimeout(ensureVisible, 160);
         });
         K.addListener("keyboardWillHide", function(){
-          document.documentElement.classList.remove("kb-open");
-          document.documentElement.style.removeProperty("--kb");
+          nativeKb = 0;
+          root.classList.remove("kb-open");
+          root.style.setProperty("--kb", "0px");
         });
       }catch(e){}
     }
 
-    /* tap anywhere that is not a field -> close keyboard */
-    document.addEventListener("touchstart", function(e){
+    document.addEventListener("focusin", function(e){
+      var t = e.target;
+      if(!t || !/^(INPUT|TEXTAREA)$/.test(t.tagName)) return;
+      setTimeout(sync, 60); setTimeout(sync, 260);
+      setTimeout(ensureVisible, 300);
+    });
+
+    /* tap anywhere that is not a field -> close keyboard (用 click 而不是 touchstart，
+       避免「收起键盘导致面板长高、手指落到别的控件上」的误触） */
+    document.addEventListener("click", function(e){
       var t = e.target;
       if(!t || !t.tagName) return;
       if(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
@@ -2831,9 +2877,15 @@ function demoChecks(trade, doneCount){
     document.addEventListener("focusout", function(){
       setTimeout(function(){
         var a = document.activeElement;
-        if(!a || !/^(INPUT|TEXTAREA)$/.test(a.tagName)) document.documentElement.classList.remove("kb-open");
-      }, 60);
+        if(!a || !/^(INPUT|TEXTAREA)$/.test(a.tagName)){
+          nativeKb = 0;
+          root.classList.remove("kb-open");
+          root.style.setProperty("--kb", "0px");
+        }
+      }, 80);
     });
+
+    sync();
   })();
 
   applyTheme();
