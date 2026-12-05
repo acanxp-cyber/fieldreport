@@ -270,10 +270,12 @@
   html.native .island{display:none}
   html.native .statusbar{display:none}
   html.native .screen{position:fixed;inset:0;border-radius:0}
-  html.native .navbar{padding-top:calc(env(safe-area-inset-top, 0px) + 8px)}
-  html.native .tabbar{height:calc(60px + env(safe-area-inset-bottom, 0px));padding-bottom:calc(env(safe-area-inset-bottom, 0px) + 4px)}
+  html.native .navbar{padding-top:calc(env(safe-area-inset-top, 0px) + 6px)}
+  html.native .tabbar{height:calc(56px + env(safe-area-inset-bottom, 0px));padding-bottom:calc(env(safe-area-inset-bottom, 0px) + 4px)}
   html.native .content{padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
   html.native .toast{bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
+  html.native #reportSheet .head{padding-top:calc(env(safe-area-inset-top, 0px) + 12px)}
+  html.native .sheet .body{padding-bottom:calc(24px + env(safe-area-inset-bottom, 0px))}
 
   /* ---- native behaviour: no page zoom, no rubber-band, keyboard aware ---- */
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
