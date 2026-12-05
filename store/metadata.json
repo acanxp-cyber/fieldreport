@@ -1,0 +1,217 @@
+{
+  "app": "FieldReport",
+  "bundleId": "com.acanxp.fieldreport",
+  "version": "1.0",
+  "note_on_missing_locales": "App Store Connect 没有海地克里奥尔语(ht)和菲律宾语(tl)选项：ht 用 fr-FR 文案，tl 用 en-US 文案即可，界面语言仍按系统自动切换。",
+  "locales": [
+    {
+      "locale": "en-US",
+      "name": "FieldReport: Job Report",
+      "subtitle": "Job reports for solo trades",
+      "keywords": "job report,field service,work order,contractor,plumber,electrician,hvac,handyman,checklist,invoice",
+      "promotional_text": "Photos, checklist, signature, report - done before you leave the job. 53 trades, works offline.",
+      "description": "Finish the paperwork on site, not at 10 pm.\n\nFieldReport turns a finished job into a client-ready service report in about five minutes: photos, checklist, materials, labour, signature, disclaimer - one page you can send before you leave the driveway.\n\nWHAT'S INSIDE\n- Before / during / after photos, with date, time and site address stamped on the image\n- Circle and arrow markup on any photo to show what was wrong\n- Checklists for 53 trades: plumbing, electrical, HVAC, roofing, locksmith, cleaning, moving and more\n- Materials and labour totalled for you, tax and extras included\n- Handwritten signature on the glass, or a link the customer signs on their own phone\n- Works offline. Basement with no signal? Nothing gets lost\n- Client report page with your business name, licence number and a disclaimer\n\nBUILT FOR ONE-PERSON CREWS\nNo dispatch board, no CRM, no training day. Open the app, pick the trade, tick the boxes, take the signature, send the report.\n\nPRIVATE BY DEFAULT\nEverything stays on your phone. No account, no server, no analytics. And no payment processing - FieldReport never touches your money.\n\nFREE TO TRY\n3 reports a month free. Pro is $9.99/month or $79/year.",
+      "support_url": "https://github.com/acanxp-cyber/fieldreport",
+      "marketing_url": "https://acanxp-cyber.github.io/fieldreport/",
+      "privacy_url": "https://github.com/acanxp-cyber/fieldreport/blob/main/docs/privacy.md"
+    },
+    {
+      "locale": "en-GB",
+      "name": "FieldReport: Job Report",
+      "subtitle": "Job reports for solo trades",
+      "keywords": "job report,field service,work order,tradesman,plumber,electrician,hvac,handyman,checklist,invoice",
+      "promotional_text": "Photos, checklist, signature, report - done before you leave the job. 53 trades, works offline.",
+      "description": "Finish the paperwork on site, not at 10 pm.\n\nFieldReport turns a finished job into a client-ready service report in about five minutes: photos, checklist, materials, labour, signature, disclaimer - one page you can send before you leave the driveway.\n\nWHAT'S INSIDE\n- Before / during / after photos, with date, time and site address stamped on the image\n- Circle and arrow markup on any photo to show what was wrong\n- Checklists for 53 trades: plumbing, electrical, HVAC, roofing, locksmith, cleaning, moving and more\n- Materials and labour totalled for you, tax and extras included\n- Handwritten signature on the glass, or a link the customer signs on their own phone\n- Works offline. Basement with no signal? Nothing gets lost\n- Client report page with your business name, licence number and a disclaimer\n\nBUILT FOR ONE-PERSON CREWS\nNo dispatch board, no CRM, no training day. Open the app, pick the trade, tick the boxes, take the signature, send the report.\n\nPRIVATE BY DEFAULT\nEverything stays on your phone. No account, no server, no analytics. And no payment processing - FieldReport never touches your money.\n\nFREE TO TRY\n3 reports a month free. Pro is $9.99/month or $79/year.",
+      "support_url": "https://github.com/acanxp-cyber/fieldreport",
+      "marketing_url": "https://acanxp-cyber.github.io/fieldreport/",
+      "privacy_url": "https://github.com/acanxp-cyber/fieldreport/blob/main/docs/privacy.md"
+    },
+    {
+      "locale": "es-MX",
+      "name": "FieldReport: Reporte de obra",
+      "subtitle": "Reportes para técnicos solos",
+      "keywords": "reporte de trabajo,servicio,orden de trabajo,contratista,plomero,electricista,aire acondicionado",
+      "promotional_text": "Fotos, lista, firma y reporte listos antes de salir del trabajo. 53 oficios, sin conexión.",
+      "description": "Termina el papeleo en la obra, no a las diez de la noche.\n\nFieldReport convierte un trabajo terminado en un informe de servicio listo para el cliente en unos cinco minutos: fotos, lista de verificación, materiales, mano de obra, firma y aviso legal, en una página que puedes enviar antes de salir del estacionamiento.\n\nQUÉ INCLUYE\n- Fotos de antes, durante y después, con fecha, hora y dirección impresas en la imagen\n- Marcado con círculos y flechas sobre cualquier foto\n- Listas de verificación para 53 oficios: fontanería, electricidad, climatización, tejados, cerrajería, limpieza, mudanzas y más\n- Materiales y mano de obra sumados por ti, con impuestos y extras\n- Firma a mano en la pantalla, o un enlace para que el cliente firme en su teléfono\n- Funciona sin conexión: sin señal en un sótano, no se pierde nada\n- Página de informe con tu negocio, número de licencia y aviso legal\n\nHECHO PARA CUADRILLAS DE UNA PERSONA\nSin panel de despacho, sin CRM, sin capacitación. Abre, elige el oficio, marca las casillas, toma la firma, envía.\n\nPRIVADO POR DEFECTO\nTodo se queda en tu teléfono. Sin cuenta, sin servidor, sin analítica. Y sin cobros: FieldReport nunca toca tu dinero.\n\nPRUEBA GRATIS\n3 informes al mes gratis. Pro: 9,99 USD al mes o 79 USD al año.",
+      "support_url": "https://github.com/acanxp-cyber/fieldreport",
+      "marketing_url": "https://acanxp-cyber.github.io/fieldreport/",
+      "privacy_url": "https://github.com/acanxp-cyber/fieldreport/blob/main/docs/privacy.md"
+    },
+    {
+      "locale": "es-ES",
+      "name": "FieldReport: Parte de trabajo",
+      "subtitle": "Partes para autónomos",
+      "keywords": "parte de trabajo,servicio,orden de trabajo,autónomo,fontanero,electricista,climatizacion,checklist",
+      "promotional_text": "Fotos, checklist, firma e informe listos antes de salir. 53 oficios, funciona sin conexión.",
+      "description": "Termina el papeleo en la obra, no a las diez de la noche.\n\nFieldReport convierte un trabajo terminado en un informe de servicio listo para el cliente en unos cinco minutos: fotos, lista de verificación, materiales, mano de obra, firma y aviso legal, en una página que puedes enviar antes de salir del estacionamiento.\n\nQUÉ INCLUYE\n- Fotos de antes, durante y después, con fecha, hora y dirección impresas en la imagen\n- Marcado con círculos y flechas sobre cualquier foto\n- Listas de verificación para 53 oficios: fontanería, electricidad, climatización, tejados, cerrajería, limpieza, mudanzas y más\n- Materiales y mano de obra sumados por ti, con impuestos y extras\n- Firma a mano en la pantalla, o un enlace para que el cliente firme en su teléfono\n- Funciona sin conexión: sin señal en un sótano, no se pierde nada\n- Página de informe con tu negocio, número de licencia y aviso legal\n\nHECHO PARA CUADRILLAS DE UNA PERSONA\nSin panel de despacho, sin CRM, sin capacitación. Abre, elige el oficio, marca las casillas, toma la firma, envía.\n\nPRIVADO POR DEFECTO\nTodo se queda en tu teléfono. Sin cuenta, sin servidor, sin analítica. Y sin cobros: FieldReport nunca toca tu dinero.\n\nPRUEBA GRATIS\n3 informes al mes gratis. Pro: 9,99 USD al mes o 79 USD al año.",
+      "support_url": "https://github.com/acanxp-cyber/fieldreport",
+      "marketing_url": "https://acanxp-cyber.github.io/fieldreport/",
+      "privacy_url": "https://github.com/acanxp-cyber/fieldreport/blob/main/docs/privacy.md"
+    },
+    {
+      "locale": "zh-Hans",
+      "name": "FieldReport 工单报告",
+      "subtitle": "单人技工的现场日报",
+      "keywords": "工单,施工报告,维修,水管,电工,空调,锁匠,保洁,搬家,上门服务",
+      "promotional_text": "现场拍照、检查表、签字、出报告，走之前就发出去。53 个工种，断网可用。",
+      "description": "收工前就把单子做完，别拖到晚上十点。\n\nFieldReport 让你在五分钟内把一单活变成客户能看的服务报告：照片、检查表、材料、工时、签字、免责声明，一页纸，开车走之前就能发出去。\n\n里面有什么\n· 施工前 / 进行中 / 施工后照片，日期、时间、现场地址直接压在图上\n· 照片上可以圈画、加箭头，指给客户看问题在哪\n· 53 个工种的检查表：水管、电工、暖通空调、屋顶、锁匠、保洁、搬家等等\n· 材料与工时自动合计，税和附加费一并算\n· 屏幕上手写签字，或发链接让客户在手机上自己签\n· 断网能用。地下室没信号，东西也不会丢\n· 客户报告页带你的商户名、执照号和免责声明\n\n给一个人的施工队做的\n没有派单看板、没有 CRM、不用培训。打开、选工种、打勾、签字、发出去。\n\n数据只在你手机里\n没有账号、没有服务器、没有埋点统计。也不碰钱：不做收款、不做对账。\n\n免费试用\n每月 3 份报告免费。Pro 每月 $9.99 或每年 $79。",
+      "support_url": "https://github.com/acanxp-cyber/fieldreport",
+      "marketing_url": "https://acanxp-cyber.github.io/fieldreport/",
+      "privacy_url": "https://github.com/acanxp-cyber/fieldreport/blob/main/docs/privacy.md"
+    },
+    {
+      "locale": "zh-Hant",
+      "name": "FieldReport 工單報告",
+      "subtitle": "單人技師的現場日報",
+      "keywords": "工單,施工報告,維修,水電,空調,鎖匠,清潔,搬家,到府服務,檢查表",
+      "promotional_text": "現場拍照、檢查表、簽名、出報告，離開前就送出。53 個工種，可離線使用。",
+      "description": "收工前就把單子做完，別拖到晚上十點。\n\nFieldReport 讓你在五分鐘內把一單工作變成客戶看得懂的服務報告：照片、檢查表、材料、工時、簽名、免責聲明，一頁紙，開車離開前就能發出去。\n\n功能\n· 施工前 / 進行中 / 施工後照片，日期、時間、現場地址直接壓在圖上\n· 照片上可圈畫、加箭頭，指出問題所在\n· 53 個工種的檢查表：水管、電工、空調、屋頂、鎖匠、清潔、搬家等\n· 材料與工時自動合計，稅金與附加費一併計算\n· 螢幕上手寫簽名，或發連結讓客戶在自己的手機上簽\n· 可離線使用，地下室沒訊號也不會掉資料\n· 客戶報告頁含商號、執照號與免責聲明\n\n為一人施工隊設計\n沒有派工看板、沒有 CRM、不用訓練。打開、選工種、打勾、簽名、送出。\n\n資料只留在你的手機\n沒有帳號、沒有伺服器、沒有追蹤分析。也不經手金流。\n\n免費試用\n每月 3 份報告免費。Pro 每月 $9.99 或每年 $79。",
+      "support_url": "https://github.com/acanxp-cyber/fieldreport",
+      "marketing_url": "https://acanxp-cyber.github.io/fieldreport/",
+      "privacy_url": "https://github.com/acanxp-cyber/fieldreport/blob/main/docs/privacy.md"
+    },
+    {
+      "locale": "ja",
+      "name": "FieldReport 作業レポート",
+      "subtitle": "一人親方の現場報告",
+      "keywords": "作業報告,現場,職人,配管,電気,空調,鍵,清掃,引っ越し,チェックリスト",
+      "promotional_text": "写真・チェック・署名・レポートを現場で完了。53職種、オフライン対応。",
+      "description": "書類は現場で終わらせる。夜10時にやらない。\n\nFieldReport は、終わった仕事を5分でお客様向けのサービスレポートに変えます。写真、チェックリスト、材料、作業時間、署名、免責事項まで1ページ。車を出す前に送れます。\n\nできること\n・施工前・作業中・施工後の写真に、日付・時刻・現場住所を焼き込み\n・写真に丸や矢印を書き込んで、どこが問題だったか示せる\n・53職種のチェックリスト（配管、電気、空調、屋根、鍵、清掃、引っ越しなど）\n・材料費と作業時間を自動集計。税や追加費用も反映\n・画面に手書き署名、またはリンクを送ってお客様のスマホで署名\n・オフラインでも動作。地下で電波がなくても記録は消えません\n・屋号・許可番号・免責事項入りのレポートページ\n\n一人親方のための設計\n配車ボードもCRMも研修も不要。開いて、職種を選んで、チェックして、署名をもらって、送るだけ。\n\nデータは端末の中だけ\nアカウントなし、サーバーなし、解析なし。決済もしないので、お金には一切触れません。\n\n無料で試せます\n月3件まで無料。Pro は月額 $9.99 または年額 $79。",
+      "support_url": "https://github.com/acanxp-cyber/fieldreport",
+      "marketing_url": "https://acanxp-cyber.github.io/fieldreport/",
+      "privacy_url": "https://github.com/acanxp-cyber/fieldreport/blob/main/docs/privacy.md"
+    },
+    {
+      "locale": "ko",
+      "name": "FieldReport 작업 리포트",
+      "subtitle": "1인 기술자의 현장 보고",
+      "keywords": "작업일지,현장,기사,배관,전기,냉난방,열쇠,청소,이사,체크리스트",
+      "promotional_text": "사진, 체크리스트, 서명, 리포트를 현장에서 끝내세요. 53개 직종, 오프라인 지원.",
+      "description": "서류는 현장에서 끝내세요. 밤 10시에 하지 말고요.\n\nFieldReport는 끝난 작업을 5분 만에 고객용 서비스 리포트로 바꿔 줍니다. 사진, 체크리스트, 자재, 공임, 서명, 면책 문구까지 한 페이지. 차에 오르기 전에 보낼 수 있습니다.\n\n주요 기능\n- 작업 전·중·후 사진에 날짜, 시간, 현장 주소를 이미지에 표시\n- 사진 위에 동그라미와 화살표로 문제 지점 표시\n- 53개 직종 체크리스트: 배관, 전기, 냉난방, 지붕, 열쇠, 청소, 이사 등\n- 자재비와 공임 자동 합산, 세금과 추가비 반영\n- 화면에 직접 서명, 또는 링크를 보내 고객 휴대폰에서 서명\n- 오프라인에서도 동작. 신호 없는 지하에서도 기록이 사라지지 않습니다\n- 상호, 면허번호, 면책 문구가 들어간 고객용 리포트\n\n1인 작업팀을 위한 설계\n배차 보드도, CRM도, 교육도 없습니다. 열고, 직종 고르고, 체크하고, 서명받고, 보내면 끝.\n\n기본이 개인정보 보호\n모든 데이터는 휴대폰에만 저장됩니다. 계정도 서버도 분석도 없습니다. 결제 처리도 하지 않아 돈을 건드리지 않습니다.\n\n무료로 사용해 보세요\n월 3건 무료. Pro는 월 $9.99 또는 연 $79.",
+      "support_url": "https://github.com/acanxp-cyber/fieldreport",
+      "marketing_url": "https://acanxp-cyber.github.io/fieldreport/",
+      "privacy_url": "https://github.com/acanxp-cyber/fieldreport/blob/main/docs/privacy.md"
+    },
+    {
+      "locale": "vi",
+      "name": "FieldReport - Báo cáo",
+      "subtitle": "Báo cáo cho thợ một mình",
+      "keywords": "báo cáo,hiện trường,sửa chữa,thợ,điện,nước,điều hòa,khóa,dọn nhà,chuyển nhà",
+      "promotional_text": "Ảnh, checklist, chữ ký, báo cáo xong trước khi rời công trình. 53 nghề, dùng offline.",
+      "description": "Làm giấy tờ ngay tại công trình, đừng để đến 10 giờ đêm.\n\nFieldReport biến một công việc đã xong thành báo cáo dịch vụ gửi khách chỉ trong khoảng năm phút: ảnh, danh mục kiểm tra, vật tư, nhân công, chữ ký, miễn trừ trách nhiệm - gọn trong một trang, gửi trước khi rời đi.\n\nCÓ GÌ BÊN TRONG\n- Ảnh trước / trong / sau khi làm, có ngày, giờ và địa chỉ in ngay trên ảnh\n- Khoanh tròn, mũi tên trên ảnh để chỉ rõ chỗ hỏng\n- Danh mục kiểm tra cho 53 nghề: cấp thoát nước, điện, điều hòa, mái nhà, thợ khóa, vệ sinh, chuyển nhà...\n- Vật tư và nhân công tự cộng, gồm thuế và phụ phí\n- Ký tay trên màn hình, hoặc gửi liên kết để khách ký trên máy của họ\n- Dùng được khi mất mạng, xuống hầm không sóng vẫn không mất dữ liệu\n- Trang báo cáo có tên cửa hàng, số giấy phép và miễn trừ trách nhiệm\n\nDÀNH CHO ĐỘI MỘT NGƯỜI\nKhông bảng điều phối, không CRM, không cần huấn luyện. Mở, chọn nghề, đánh dấu, lấy chữ ký, gửi.\n\nRIÊNG TƯ MẶC ĐỊNH\nMọi dữ liệu nằm trên máy bạn. Không tài khoản, không máy chủ, không phân tích. Không xử lý thanh toán.\n\nDÙNG THỬ MIỄN PHÍ\n3 báo cáo mỗi tháng miễn phí. Pro: 9,99 USD/tháng hoặc 79 USD/năm.",
+      "support_url": "https://github.com/acanxp-cyber/fieldreport",
+      "marketing_url": "https://acanxp-cyber.github.io/fieldreport/",
+      "privacy_url": "https://github.com/acanxp-cyber/fieldreport/blob/main/docs/privacy.md"
+    },
+    {
+      "locale": "ar-SA",
+      "name": "FieldReport - تقرير عمل",
+      "subtitle": "تقارير للفني المستقل",
+      "keywords": "تقرير,خدمة,صيانة,سباك,كهربائي,تكييف,أقفال,تنظيف,نقل,قائمة فحص",
+      "promotional_text": "صور وقائمة فحص وتوقيع وتقرير جاهز قبل مغادرة الموقع. 53 مهنة، يعمل دون إنترنت.",
+      "description": "أنجز الأوراق في الموقع، لا في العاشرة مساءً.\n\nيحوّل FieldReport العمل المنتهي إلى تقرير خدمة جاهز للعميل في نحو خمس دقائق: صور، قائمة فحص، مواد، أجرة عمل، توقيع، وإخلاء مسؤولية — صفحة واحدة ترسلها قبل أن تخرج من الموقع.\n\nما يقدمه التطبيق\n- صور قبل / أثناء / بعد العمل، مع التاريخ والوقت وعنوان الموقع مطبوعة على الصورة\n- رسم دوائر وأسهم على الصورة لتوضيح مكان العطل\n- قوائم فحص لـ 53 مهنة: سباكة، كهرباء، تكييف، أسطح، أقفال، تنظيف، نقل وغيرها\n- جمع المواد وأجرة العمل تلقائياً مع الضريبة والإضافات\n- توقيع باليد على الشاشة، أو رابط يوقّع عليه العميل من هاتفه\n- يعمل دون إنترنت: لا شبكة في القبو؟ لا تضيع البيانات\n- صفحة تقرير تحمل اسم نشاطك ورقم الترخيص وإخلاء المسؤولية\n\nمصمم لفرق من شخص واحد\nلا لوحة توزيع مهام، لا CRM، لا تدريب. افتح، اختر المهنة، أشّر، خذ التوقيع، أرسل.\n\nخصوصية افتراضية\nكل البيانات تبقى على هاتفك. لا حساب، لا خادم، لا تحليلات. ولا معالجة مدفوعات — لا نلمس أموالك.\n\nجرّبه مجاناً\n3 تقارير شهرياً مجاناً. Pro بـ 9.99 دولار شهرياً أو 79 دولاراً سنوياً.",
+      "support_url": "https://github.com/acanxp-cyber/fieldreport",
+      "marketing_url": "https://acanxp-cyber.github.io/fieldreport/",
+      "privacy_url": "https://github.com/acanxp-cyber/fieldreport/blob/main/docs/privacy.md"
+    },
+    {
+      "locale": "fr-FR",
+      "name": "FieldReport : rapport",
+      "subtitle": "Rapports pour artisans seuls",
+      "keywords": "rapport d'intervention,artisan,plombier,electricien,climatisation,serrurerie,nettoyage,demenagement",
+      "promotional_text": "Photos, checklist, signature, rapport prêts avant de partir. 53 metiers, hors ligne.",
+      "description": "Le papier se fait sur le chantier, pas à 22 h.\n\nFieldReport transforme un chantier terminé en rapport de service prêt à envoyer en cinq minutes : photos, liste de contrôle, matériaux, main-d'œuvre, signature, mentions légales — une page que vous envoyez avant de repartir.\n\nCE QU'IL FAIT\n- Photos avant / pendant / après, avec date, heure et adresse imprimées sur l'image\n- Cercles et flèches sur la photo pour montrer le problème\n- Listes de contrôle pour 53 métiers : plomberie, électricité, climatisation, toiture, serrurerie, nettoyage, déménagement…\n- Matériaux et main-d'œuvre additionnés, taxes et suppléments inclus\n- Signature à la main sur l'écran, ou un lien que le client signe sur son téléphone\n- Fonctionne hors ligne : pas de réseau en sous-sol, rien ne se perd\n- Page de rapport avec votre enseigne, votre numéro de licence et une mention légale\n\nPENSÉ POUR LES ÉQUIPES D'UNE PERSONNE\nPas de planning de dispatch, pas de CRM, pas de formation. Ouvrir, choisir le métier, cocher, signer, envoyer.\n\nPRIVÉ PAR DÉFAUT\nTout reste sur votre téléphone. Pas de compte, pas de serveur, pas de statistiques. Et aucun paiement : FieldReport ne touche jamais à votre argent.\n\nESSAI GRATUIT\n3 rapports par mois gratuits. Pro : 9,99 $/mois ou 79 $/an.",
+      "support_url": "https://github.com/acanxp-cyber/fieldreport",
+      "marketing_url": "https://acanxp-cyber.github.io/fieldreport/",
+      "privacy_url": "https://github.com/acanxp-cyber/fieldreport/blob/main/docs/privacy.md"
+    },
+    {
+      "locale": "de-DE",
+      "name": "FieldReport: Bericht",
+      "subtitle": "Berichte fur Ein-Mann-Betriebe",
+      "keywords": "dienstbericht,handwerk,installateur,elektriker,klima,schlusseldienst,reinigung,umzug,checkliste",
+      "promotional_text": "Fotos, Checkliste, Unterschrift, Bericht fertig vor der Abfahrt. 53 Gewerke, offline.",
+      "description": "Papierkram auf der Baustelle erledigen, nicht um 22 Uhr.\n\nFieldReport macht aus einem fertigen Auftrag in rund fünf Minuten einen Kundendienstbericht: Fotos, Checkliste, Material, Arbeitszeit, Unterschrift, Haftungshinweis — eine Seite, die Sie verschicken, bevor Sie losfahren.\n\nWAS DRIN IST\n- Vorher-/Während-/Nachher-Fotos mit Datum, Uhrzeit und Objektadresse direkt im Bild\n- Kreise und Pfeile im Foto, um den Mangel zu zeigen\n- Checklisten für 53 Gewerke: Sanitär, Elektro, Klima, Dach, Schlüsseldienst, Reinigung, Umzug und mehr\n- Material und Arbeitszeit automatisch summiert, inklusive Steuer und Zuschlägen\n- Unterschrift mit dem Finger auf dem Display oder ein Link für die Unterschrift auf dem Kundentelefon\n- Funktioniert offline: kein Netz im Keller, nichts geht verloren\n- Berichtsseite mit Firmenname, Lizenznummer und Haftungshinweis\n\nFÜR EIN-MANN-BETRIEBE\nKeine Disposition, kein CRM, keine Schulung. Öffnen, Gewerk wählen, abhaken, unterschreiben lassen, senden.\n\nSTANDARDMÄSSIG PRIVAT\nAlles bleibt auf Ihrem Telefon. Kein Konto, kein Server, keine Analyse. Und keine Zahlungsabwicklung — FieldReport berührt Ihr Geld nie.\n\nKOSTENLOS TESTEN\n3 Berichte pro Monat gratis. Pro: 9,99 $/Monat oder 79 $/Jahr.",
+      "support_url": "https://github.com/acanxp-cyber/fieldreport",
+      "marketing_url": "https://acanxp-cyber.github.io/fieldreport/",
+      "privacy_url": "https://github.com/acanxp-cyber/fieldreport/blob/main/docs/privacy.md"
+    },
+    {
+      "locale": "it",
+      "name": "FieldReport: rapporto",
+      "subtitle": "Rapporti per artigiani soli",
+      "keywords": "rapporto di lavoro,artigiano,idraulico,elettricista,clima,serrature,pulizie,traslochi,checklist",
+      "promotional_text": "Foto, checklist, firma e rapporto pronti prima di uscire. 53 mestieri, offline.",
+      "description": "Le carte le fai in cantiere, non alle dieci di sera.\n\nFieldReport trasforma un lavoro finito in un rapporto di servizio pronto per il cliente in circa cinque minuti: foto, checklist, materiali, manodopera, firma, avvertenze legali — una pagina da inviare prima di ripartire.\n\nCOSA FA\n- Foto prima / durante / dopo, con data, ora e indirizzo stampati sull'immagine\n- Cerchi e frecce sulla foto per indicare il problema\n- Checklist per 53 mestieri: idraulica, elettrico, clima, tetti, fabbro, pulizie, traslochi e altri\n- Materiali e manodopera sommati da soli, con tasse e supplementi\n- Firma a mano sullo schermo, o un link che il cliente firma sul suo telefono\n- Funziona offline: niente segnale in cantina, non si perde nulla\n- Pagina di rapporto con ragione sociale, numero di licenza e avvertenze\n\nFATTO PER SQUADRE DA UNA PERSONA\nNessuna agenda di dispatch, nessun CRM, nessuna formazione. Apri, scegli il mestiere, spunta, fai firmare, invia.\n\nPRIVATO PER IMPOSTAZIONE\nTutto resta sul tuo telefono. Nessun account, nessun server, nessuna analitica. E nessun pagamento: FieldReport non tocca mai i tuoi soldi.\n\nPROVA GRATIS\n3 rapporti al mese gratis. Pro: 9,99 $/mese o 79 $/anno.",
+      "support_url": "https://github.com/acanxp-cyber/fieldreport",
+      "marketing_url": "https://acanxp-cyber.github.io/fieldreport/",
+      "privacy_url": "https://github.com/acanxp-cyber/fieldreport/blob/main/docs/privacy.md"
+    },
+    {
+      "locale": "nl-NL",
+      "name": "FieldReport: rapport",
+      "subtitle": "Rapporten voor eenmanszaken",
+      "keywords": "werkrapport,monteur,loodgieter,elektricien,klimaat,slotenmaker,schoonmaak,verhuizen,checklist",
+      "promotional_text": "Foto's, checklist, handtekening en rapport klaar voor je wegrijdt. 53 vakken, offline.",
+      "description": "Papierwerk op locatie afronden, niet om tien uur 's avonds.\n\nFieldReport maakt van een afgeronde klus in ongeveer vijf minuten een servicebericht voor de klant: foto's, checklist, materialen, arbeid, handtekening, disclaimer - één pagina die je verstuurt voordat je wegrijdt.\n\nWAT ERIN ZIT\n- Foto's voor / tijdens / na, met datum, tijd en adres in het beeld gebrand\n- Cirkels en pijlen op de foto om het probleem aan te wijzen\n- Checklists voor 53 vakgebieden: loodgieter, elektra, klimaat, dak, slotenmaker, schoonmaak, verhuizing en meer\n- Materialen en arbeid automatisch opgeteld, inclusief btw en toeslagen\n- Handtekening met de vinger op het scherm, of een link die de klant op zijn eigen telefoon ondertekent\n- Werkt offline: geen bereik in de kelder, niets raakt zoek\n- Rapportpagina met bedrijfsnaam, licentienummer en disclaimer\n\nGEMAAKT VOOR EENMANSZAKEN\nGeen planning, geen CRM, geen training. Openen, vak kiezen, afvinken, laten tekenen, versturen.\n\nSTANDAARD PRIVÉ\nAlles blijft op je telefoon. Geen account, geen server, geen analytics. En geen betaalverwerking - FieldReport raakt je geld nooit aan.\n\nGRATIS PROBEREN\n3 rapporten per maand gratis. Pro: $ 9,99 per maand of $ 79 per jaar.",
+      "support_url": "https://github.com/acanxp-cyber/fieldreport",
+      "marketing_url": "https://acanxp-cyber.github.io/fieldreport/",
+      "privacy_url": "https://github.com/acanxp-cyber/fieldreport/blob/main/docs/privacy.md"
+    },
+    {
+      "locale": "pl",
+      "name": "FieldReport: raport",
+      "subtitle": "Raporty dla fachowcow",
+      "keywords": "raport z pracy,fachowiec,hydraulik,elektryk,klimatyzacja,slusarz,sprzatanie,przeprowadzki",
+      "promotional_text": "Zdjęcia, lista kontrolna, podpis i raport gotowe przed wyjazdem. 53 zawody, offline.",
+      "description": "Papierologia na miejscu, a nie o dziesiątej wieczorem.\n\nFieldReport zamienia skończoną robotę w raport serwisowy gotowy dla klienta w około pięć minut: zdjęcia, lista kontrolna, materiały, robocizna, podpis, zastrzeżenia — jedna strona, którą wysyłasz, zanim odjedziesz.\n\nCO JEST W ŚRODKU\n- Zdjęcia przed / w trakcie / po, z datą, godziną i adresem wypalonymi na obrazie\n- Kółka i strzałki na zdjęciu, żeby pokazać usterkę\n- Listy kontrolne dla 53 zawodów: hydraulika, elektryka, klimatyzacja, dachy, ślusarz, sprzątanie, przeprowadzki i inne\n- Materiały i robocizna sumowane automatycznie, z podatkiem i dodatkami\n- Podpis palcem na ekranie albo link, który klient podpisze na swoim telefonie\n- Działa offline: brak zasięgu w piwnicy, nic nie ginie\n- Strona raportu z nazwą firmy, numerem licencji i zastrzeżeniami\n\nDLA JEDNOOSOBOWYCH EKIP\nBez dyspozytorni, bez CRM, bez szkoleń. Otwórz, wybierz zawód, odhacz, weź podpis, wyślij.\n\nDOMYŚLNIE PRYWATNIE\nWszystko zostaje na twoim telefonie. Bez konta, bez serwera, bez analityki. Bez obsługi płatności — FieldReport nie dotyka twoich pieniędzy.\n\nPRZETESTUJ ZA DARMO\n3 raporty miesięcznie gratis. Pro: 9,99 USD/mies. lub 79 USD/rok.",
+      "support_url": "https://github.com/acanxp-cyber/fieldreport",
+      "marketing_url": "https://acanxp-cyber.github.io/fieldreport/",
+      "privacy_url": "https://github.com/acanxp-cyber/fieldreport/blob/main/docs/privacy.md"
+    },
+    {
+      "locale": "tr",
+      "name": "FieldReport: iş raporu",
+      "subtitle": "Tek kişilik ekipler için",
+      "keywords": "iş raporu,servis,tesisat,elektrik,klima,cilingir,temizlik,nakliyat,kontrol listesi",
+      "promotional_text": "Fotoğraf, kontrol listesi, imza ve rapor işten ayrılmadan hazır. 53 meslek, çevrimdışı.",
+      "description": "Evrak işini sahada bitir, akşam onda değil.\n\nFieldReport biten bir işi yaklaşık beş dakikada müşteriye hazır servis raporuna çevirir: fotoğraf, kontrol listesi, malzeme, işçilik, imza, sorumluluk notu — arabadan inmeden gönderebileceğin tek sayfa.\n\nİÇİNDEKİLER\n- Önce / sırasında / sonra fotoğrafları; tarih, saat ve adres görüntünün üzerine basılır\n- Fotoğraf üzerine daire ve ok çizerek arızayı gösterme\n- 53 meslek için kontrol listeleri: tesisat, elektrik, klima, çatı, çilingir, temizlik, nakliyat ve daha fazlası\n- Malzeme ve işçilik otomatik toplanır; vergi ve ek ücretler dahil\n- Ekrana elle imza veya müşterinin kendi telefonunda imzalayacağı bağlantı\n- Çevrimdışı çalışır: bodrumda sinyal yoksa da kayıt kaybolmaz\n- Firma adı, lisans numarası ve sorumluluk notu içeren rapor sayfası\n\nTEK KİŞİLİK EKİPLER İÇİN\nDağıtım panosu yok, CRM yok, eğitim yok. Aç, mesleği seç, işaretle, imza al, gönder.\n\nVARSAYILAN OLARAK GİZLİ\nHer şey telefonunda kalır. Hesap yok, sunucu yok, analiz yok. Ödeme de yok — FieldReport parana hiç dokunmaz.\n\nÜCRETSİZ DENE\nAyda 3 rapor ücretsiz. Pro: ayda 9,99 $ veya yılda 79 $.",
+      "support_url": "https://github.com/acanxp-cyber/fieldreport",
+      "marketing_url": "https://acanxp-cyber.github.io/fieldreport/",
+      "privacy_url": "https://github.com/acanxp-cyber/fieldreport/blob/main/docs/privacy.md"
+    },
+    {
+      "locale": "he",
+      "name": "FieldReport - דוח עבודה",
+      "subtitle": "דוחות לבעל מקצוע עצמאי",
+      "keywords": "דוח עבודה,שירות,אינסטלטור,חשמלאי,מיזוג,מנעולן,ניקיון,הובלות,רשימת בדיקה",
+      "promotional_text": "תמונות, רשימת בדיקה, חתימה ודוח מוכנים לפני שיוצאים. 53 מקצועות, עובד בלי אינטרנט.",
+      "description": "תסיים את הניירת בשטח, לא בעשר בלילה.\n\nFieldReport הופך עבודה שהסתיימה לדוח שירות מוכן ללקוח בכחמש דקות: תמונות, רשימת בדיקה, חומרים, שעות עבודה, חתימה והצהרת אחריות — עמוד אחד שאפשר לשלוח לפני שיוצאים מהחנייה.\n\nמה יש בפנים\n- תמונות לפני / במהלך / אחרי, עם תאריך, שעה וכתובת האתר מוטבעים בתמונה\n- סימון בעיגולים ובחצים על התמונה כדי להראות היכן התקלה\n- רשימות בדיקה ל־53 מקצועות: אינסטלציה, חשמל, מיזוג, גגות, מנעולנות, ניקיון, הובלות ועוד\n- חומרים ושעות עבודה מסתכמים אוטומטית, כולל מס ותוספות\n- חתימה ביד על המסך, או קישור שהלקוח חותם עליו מהטלפון שלו\n- עובד בלי אינטרנט: אין קליטה במרתף? שום דבר לא הולך לאיבוד\n- עמוד דוח עם שם העסק, מספר רישיון והצהרת אחריות\n\nבנוי לצוות של אדם אחד\nבלי לוח שיבוץ, בלי CRM, בלי הדרכה. פותחים, בוחרים מקצוע, מסמנים, אוספים חתימה, שולחים.\n\nפרטי כברירת מחדל\nהכול נשאר בטלפון שלך. בלי חשבון, בלי שרת, בלי אנליטיקה. וגם בלי סליקה — FieldReport לא נוגע בכסף שלך.\n\nלנסות בחינם\n3 דוחות בחודש בחינם. Pro: 9.99$ לחודש או 79$ לשנה.",
+      "support_url": "https://github.com/acanxp-cyber/fieldreport",
+      "marketing_url": "https://acanxp-cyber.github.io/fieldreport/",
+      "privacy_url": "https://github.com/acanxp-cyber/fieldreport/blob/main/docs/privacy.md"
+    },
+    {
+      "locale": "ru",
+      "name": "FieldReport - отчёт",
+      "subtitle": "Отчёты для мастеров",
+      "keywords": "отчет о работе,мастер,сантехник,электрик,климат,замки,клининг,переезд,чек-лист",
+      "promotional_text": "Фото, чек-лист, подпись и отчёт готовы до отъезда. 53 специальности, офлайн.",
+      "description": "Закрывайте бумаги на объекте, а не в десять вечера.\n\nFieldReport превращает законченную работу в готовый для клиента отчёт за пять минут: фото, чек-лист, материалы, работа, подпись, дисклеймер — одна страница, которую вы отправляете, не отъезжая от объекта.\n\nЧТО ВНУТРИ\n- Фото до / в процессе / после, с датой, временем и адресом прямо на снимке\n- Круги и стрелки на фото, чтобы показать, где была проблема\n- Чек-листы для 53 специальностей: сантехника, электрика, климат, кровля, замки, клининг, переезды и другие\n- Материалы и работа суммируются сами, с налогом и доплатами\n- Подпись пальцем на экране или ссылка, по которой клиент подпишет со своего телефона\n- Работает без интернета: нет связи в подвале — данные не теряются\n- Страница отчёта с названием фирмы, номером лицензии и дисклеймером\n\nДЛЯ БРИГАД ИЗ ОДНОГО ЧЕЛОВЕКА\nБез диспетчерской, без CRM, без обучения. Открыли, выбрали специальность, отметили, взяли подпись, отправили.\n\nПРИВАТНОСТЬ ПО УМОЛЧАНИЮ\nВсё остаётся в вашем телефоне. Без аккаунта, без сервера, без аналитики. И без приёма платежей — FieldReport не касается ваших денег.\n\nБЕСПЛАТНО\n3 отчёта в месяц бесплатно. Pro: 9,99 $ в месяц или 79 $ в год.",
+      "support_url": "https://github.com/acanxp-cyber/fieldreport",
+      "marketing_url": "https://acanxp-cyber.github.io/fieldreport/",
+      "privacy_url": "https://github.com/acanxp-cyber/fieldreport/blob/main/docs/privacy.md"
+    },
+    {
+      "locale": "pt-BR",
+      "name": "FieldReport: relatório",
+      "subtitle": "Relatórios para autônomos",
+      "keywords": "relatório de serviço,autônomo,encanador,eletricista,climatização,chaveiro,limpeza,mudança",
+      "promotional_text": "Fotos, checklist, assinatura e relatório prontos antes de sair. 53 profissões, offline.",
+      "description": "Feche o papelada na obra, não às dez da noite.\n\nO FieldReport transforma um serviço concluído num relatório pronto para o cliente em cerca de cinco minutos: fotos, checklist, materiais, mão de obra, assinatura e aviso legal — uma página que você envia antes de sair.\n\nO QUE VEM\n- Fotos de antes / durante / depois, com data, hora e endereço gravados na imagem\n- Círculos e setas na foto para mostrar o defeito\n- Checklists para 53 profissões: hidráulica, elétrica, climatização, telhados, chaveiro, limpeza, mudanças e mais\n- Materiais e mão de obra somados automaticamente, com impostos e extras\n- Assinatura à mão na tela, ou um link para o cliente assinar no próprio celular\n- Funciona offline: sem sinal no subsolo, nada se perde\n- Página de relatório com nome do negócio, licença e aviso legal\n\nFEITO PARA EQUIPES DE UMA PESSOA\nSem painel de despacho, sem CRM, sem treinamento. Abra, escolha a profissão, marque, colha a assinatura, envie.\n\nPRIVADO POR PADRÃO\nTudo fica no seu celular. Sem conta, sem servidor, sem analytics. E sem processar pagamentos — o FieldReport não toca no seu dinheiro.\n\nTESTE GRÁTIS\n3 relatórios por mês grátis. Pro: US$ 9,99/mês ou US$ 79/ano.",
+      "support_url": "https://github.com/acanxp-cyber/fieldreport",
+      "marketing_url": "https://acanxp-cyber.github.io/fieldreport/",
+      "privacy_url": "https://github.com/acanxp-cyber/fieldreport/blob/main/docs/privacy.md"
+    }
+  ]
+}
