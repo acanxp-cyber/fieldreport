@@ -84,7 +84,8 @@ jobs:
           xcodebuild -version
           xcodebuild -showsdks | grep -i iphoneos || true
 
-      - name: Archive (unsigned)
+      - name: Archive (unsigned, no certs)
+        if: env.APPLE_CERT_P12_BASE64 == ''
         working-directory: ios-shell/ios/App
         run: |
           xcodebuild \
@@ -93,19 +94,21 @@ jobs:
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
-            -archivePath "$RUNNER_TEMP/FieldReport.xcarchive" \
+            -archivePath "$RUNNER_TEMP/FieldReport-unsigned.xcarchive" \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
             archive
 
       - name: Zip unsigned archive
+        if: env.APPLE_CERT_P12_BASE64 == ''
         run: |
           cd "$RUNNER_TEMP"
-          zip -q -r FieldReport-xcarchive.zip FieldReport.xcarchive
+          zip -q -r FieldReport-xcarchive.zip FieldReport-unsigned.xcarchive
           du -h FieldReport-xcarchive.zip
 
       - name: Upload unsigned archive
+        if: env.APPLE_CERT_P12_BASE64 == ''
         uses: actions/upload-artifact@v4
         with:
           name: FieldReport-xcarchive-unsigned
@@ -140,6 +143,27 @@ jobs:
           security cms -D -i "$RUNNER_TEMP/profile.mobileprovision" > "$RUNNER_TEMP/profile.plist"
           /usr/libexec/PlistBuddy -c "Print :Name" "$RUNNER_TEMP/profile.plist" > "$RUNNER_TEMP/profile_name.txt"
           echo "profile name: $(cat "$RUNNER_TEMP/profile_name.txt")"
+
+      - name: Archive (signed)
+        if: env.APPLE_CERT_P12_BASE64 != ''
+        working-directory: ios-shell/ios/App
+        run: |
+          set -e
+          PNAME=$(cat "$RUNNER_TEMP/profile_name.txt")
+          xcodebuild \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/FieldReport.xcarchive" \
+            -allowProvisioningUpdates \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="iPhone Distribution" \
+            PROVISIONING_PROFILE_SPECIFIER="$PNAME" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            OTHER_CODE_SIGN_FLAGS="--keychain build.keychain" \
+            archive
 
       - name: Export signed ipa
         if: env.APPLE_CERT_P12_BASE64 != ''
@@ -179,7 +203,7 @@ jobs:
           retention-days: 14
 
       - name: Upload to App Store Connect
-        if: env.APPLE_CERT_P12_BASE64 != ''
+        if: env.APPLE_CERT_P12_BASE64 != '' && env.APPLE_APP_PASSWORD != ''
         run: |
           set -e
           IPA=$(find "$RUNNER_TEMP/export" -name "*.ipa" | head -1)
