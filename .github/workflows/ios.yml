@@ -170,7 +170,6 @@ jobs:
           team = os.environ["APPLE_TEAM_ID"]
           name = open(os.path.join(os.environ["RUNNER_TEMP"], "profile_name.txt")).read().strip()
           keys = {
-              "CODE_SIGN_STYLE": "Manual",
               "CODE_SIGN_IDENTITY": '"iPhone Distribution"',
               "DEVELOPMENT_TEAM": team,
               "PROVISIONING_PROFILE_SPECIFIER": '"%s"' % name,
@@ -187,8 +186,9 @@ jobs:
           out.append(s[pos:])
           s2 = "".join(out)
           s2, cnt = re.subn(r"ProvisioningStyle = Automatic;", "ProvisioningStyle = Manual;", s2)
+          s2, cnt2 = re.subn(r"CODE_SIGN_STYLE = Automatic;", "CODE_SIGN_STYLE = Manual;", s2)
           open(p, "w", encoding="utf-8").write(s2)
-          print("patched %d build configurations, %d provisioning styles" % (n, cnt))
+          print("patched %d build configurations, %d provisioning styles, %d sign styles" % (n, cnt, cnt2))
           assert n >= 2, "App build configurations not found"
           PY
           grep -n -A4 "PROVISIONING_PROFILE_SPECIFIER" App.xcodeproj/project.pbxproj | head -12
