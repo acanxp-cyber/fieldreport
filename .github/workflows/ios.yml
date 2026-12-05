@@ -52,26 +52,6 @@ jobs:
           npx cap add ios
           npx cap sync ios
 
-      - name: Disable signing on Pods targets
-        working-directory: ios-shell/ios/App
-        run: |
-          cat >> Podfile <<'RUBY'
-
-          post_install do |installer|
-            installer.pods_project.targets.each do |t|
-              t.build_configurations.each do |c|
-                c.build_settings['CODE_SIGNING_ALLOWED'] = 'NO'
-                c.build_settings['CODE_SIGNING_REQUIRED'] = 'NO'
-                c.build_settings['CODE_SIGN_IDENTITY'] = ''
-                c.build_settings['PROVISIONING_PROFILE_SPECIFIER'] = ''
-              end
-            end
-          end
-          RUBY
-          pod install
-          echo "--- tail of Podfile ---"
-          tail -15 Podfile
-
       - name: Install app icon (single 1024 size)
         run: |
           set -e
