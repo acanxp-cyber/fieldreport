@@ -158,6 +158,39 @@ jobs:
           /usr/libexec/PlistBuddy -c "Print :Name" "$RUNNER_TEMP/profile.plist" > "$RUNNER_TEMP/profile_name.txt"
           echo "profile name: $(cat "$RUNNER_TEMP/profile_name.txt")"
 
+      - name: Write signing settings into App target only
+        if: env.APPLE_KEY_PEM_B64 != ''
+        working-directory: ios-shell/ios/App
+        run: |
+          set -e
+          python3 - <<'PY'
+          import re, os
+          p = "App.xcodeproj/project.pbxproj"
+          s = open(p, encoding="utf-8").read()
+          team = os.environ["APPLE_TEAM_ID"]
+          name = open(os.path.join(os.environ["RUNNER_TEMP"], "profile_name.txt")).read().strip()
+          keys = {
+              "CODE_SIGN_STYLE": "Manual",
+              "CODE_SIGN_IDENTITY": '"iPhone Distribution"',
+              "DEVELOPMENT_TEAM": team,
+              "PROVISIONING_PROFILE_SPECIFIER": '"%s"' % name,
+          }
+          inject = "".join("\t\t\t\t%s = %s;\n" % (k, v) for k, v in keys.items())
+          out, n, pos = [], 0, 0
+          for m in re.finditer(r"PRODUCT_BUNDLE_IDENTIFIER = com\.acanxp\.fieldreport;", s):
+              start = s.rfind("buildSettings = {", pos, m.start())
+              if start < 0:
+                  continue
+              line_end = s.index("\n", start) + 1
+              out.append(s[pos:line_end]); out.append(inject)
+              pos = line_end; n += 1
+          out.append(s[pos:])
+          open(p, "w", encoding="utf-8").write("".join(out))
+          print("patched %d build configurations" % n)
+          assert n >= 2, "App build configurations not found"
+          PY
+          grep -n -A4 "PROVISIONING_PROFILE_SPECIFIER" App.xcodeproj/project.pbxproj | head -20
+
       - name: Archive (signed)
         if: env.APPLE_KEY_PEM_B64 != ''
         working-directory: ios-shell/ios/App
@@ -170,9 +203,6 @@ jobs:
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/FieldReport.xcarchive" \
-            CODE_SIGN_STYLE=Manual \
-            CODE_SIGN_IDENTITY="iPhone Distribution" \
-            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
             OTHER_CODE_SIGN_FLAGS="--keychain build.keychain" \
             archive
 
