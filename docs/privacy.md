@@ -2,8 +2,6 @@
 
 Last updated: December 5, 2026
 
-This is a draft for publishing. Replace the bracketed fields before release.
-
 ## Summary
 
 FieldReport is an on-device job report tool. Your job data — customers, photos, checklists, signatures, invoices — is stored **only on your own device**. We do not run a server that receives it, and we do not sell it.
@@ -15,7 +13,7 @@ FieldReport is an on-device job report tool. Your job data — customers, photos
 - Checklist results, signatures, invoices, customer ratings
 - Your app settings (language, theme)
 
-This data lives in local browser storage on the device. Deleting the app data removes it.
+This data lives in local storage on the device. Deleting the app data removes it.
 
 ## What may leave your device
 
@@ -43,6 +41,6 @@ Uninstalling the app or clearing its data deletes everything stored locally. The
 
 ## Contact
 
-[your email]
+120720375@qq.com
 
-This draft is provided for product planning and is not legal advice. Have it reviewed by a qualified attorney before publishing.
+This policy describes how the app handles data. It is not legal advice.
